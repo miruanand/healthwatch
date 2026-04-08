@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthWatch — Patient Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-mark">
+        <span class="pulse-ring"></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">HealthWatch</span>
+    </div>
+    <div class="header-right">
+      <span class="live-badge">
+        <span class="live-dot"></span>LIVE
+      </span>
+      <span class="header-time" id="headerTime"></span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Patient Card -->
+    <section class="patient-banner">
+      <div class="patient-avatar">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="patient-info">
+        <h2 class="patient-name">Patient Monitor</h2>
+        <p class="patient-sub">Real-time vitals · ESP32 Device · Firebase Connected</p>
+      </div>
+      <div class="patient-actions">
+        <button class="btn-emergency" id="emergencyBtn" onclick="triggerEmergency()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7v5c0 5.55 4.18 10.74 10 12 5.82-1.26 10-6.45 10-12V7L12 2z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.15"/>
+            <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          EMERGENCY
+        </button>
+        <a href="/patient" class="btn-detail">View Full Report →</a>
+      </div>
+    </section>
+
+    <!-- Vitals Grid -->
+    <section class="vitals-grid">
+
+      <!-- SpO2 -->
+      <div class="vital-card card-spo2" id="cardSpo2">
+        <div class="vital-header">
+          <span class="vital-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="vital-label">Blood Oxygen</span>
+          <span class="vital-status" id="spo2Status">—</span>
+        </div>
+        <div class="vital-value-wrap">
+          <span class="vital-value" id="spo2">--</span>
+          <span class="vital-unit">%</span>
+        </div>
+        <div class="vital-bar">
+          <div class="vital-bar-fill" id="spo2Bar" style="width:0%"></div>
+        </div>
+        <div class="vital-range">Normal: ≥95%</div>
+      </div>
+
+      <!-- Temperature -->
+      <div class="vital-card card-temp" id="cardTemp">
+        <div class="vital-header">
+          <span class="vital-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="vital-label">Temperature</span>
+          <span class="vital-status" id="tempStatus">—</span>
+        </div>
+        <div class="vital-value-wrap">
+          <span class="vital-value" id="temperature">--</span>
+          <span class="vital-unit">°C</span>
+        </div>
+        <div class="vital-bar">
+          <div class="vital-bar-fill" id="tempBar" style="width:0%"></div>
+        </div>
+        <div class="vital-range">Normal: 36.1–37.2°C</div>
+      </div>
+
+      <!-- Fall Alert -->
+      <div class="vital-card card-fall" id="cardFall">
+        <div class="vital-header">
+          <span class="vital-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7v5c0 5.55 4.18 10.74 10 12 5.82-1.26 10-6.45 10-12V7L12 2z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="vital-label">Fall Detection</span>
+          <span class="vital-status" id="fallStatus">—</span>
+        </div>
+        <div class="vital-value-wrap fall-value-wrap">
+          <span class="vital-value fall-icon" id="fallIcon">✓</span>
+          <span class="fall-text" id="fallText">SAFE</span>
+        </div>
+        <div class="accel-readings">
+          <span>X: <b id="accelX">--</b></span>
+          <span>Y: <b id="accelY">--</b></span>
+          <span>Z: <b id="accelZ">--</b></span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Status Banner -->
+    <div class="status-banner" id="statusBanner">
+      <span class="status-icon">●</span>
+      <span id="healthStatus">Waiting for data...</span>
+      <span class="status-time" id="lastUpdate">--</span>
+    </div>
+
+    <!-- ECG Section -->
+    <section class="ecg-section">
+      <div class="ecg-header">
+        <span class="ecg-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          ECG WAVEFORM
+        </span>
+        <span class="ecg-badge">Lead II</span>
+      </div>
+      <canvas id="ecgCanvas" class="ecg-canvas"></canvas>
+    </section>
+
+    <!-- Alert Log -->
+    <section class="alert-section">
+      <h3 class="section-title">Alert Log</h3>
+      <div class="alert-log" id="alertLog">
+        <div class="alert-empty">No alerts recorded yet</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Emergency Modal -->
+  <div class="modal-overlay" id="emergencyModal">
+    <div class="modal">
+      <div class="modal-icon">🚨</div>
+      <h2 class="modal-title">EMERGENCY ALERT</h2>
+      <p class="modal-text">Initiating emergency call to caretaker/doctor.</p>
+      <div class="call-options">
+        <div class="call-card" onclick="callContact('doctor')">
+          <div class="call-avatar call-doctor">Dr</div>
+          <div>
+            <div class="call-name">Doctor</div>
+            <div class="call-num" id="doctorNum">+91 XXXXXXXXXX</div>
+          </div>
+          <span class="call-btn">📞 Call</span>
+        </div>
+        <div class="call-card" onclick="callContact('caretaker')">
+          <div class="call-avatar call-care">C</div>
+          <div>
+            <div class="call-name">Caretaker</div>
+            <div class="call-num" id="caretakerNum">+91 XXXXXXXXXX</div>
+          </div>
+          <span class="call-btn">📞 Call</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-configure" onclick="openSettings()">⚙ Configure Contacts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h2 class="modal-title">Contact Settings</h2>
+      <div class="settings-form">
+        <label>Doctor Phone Number</label>
+        <input type="tel" id="doctorInput" placeholder="+91 XXXXXXXXXX" class="settings-input" />
+        <label>Caretaker Phone Number</label>
+        <input type="tel" id="caretakerInput" placeholder="+91 XXXXXXXXXX" class="settings-input" />
+        <label>Patient Name</label>
+        <input type="text" id="patientName" placeholder="Patient Name" class="settings-input" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
+        <button class="btn-save" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

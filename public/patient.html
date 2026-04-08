@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Report — HealthWatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/patient.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="back-btn">← Back</a>
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">Full Report</span>
+    </div>
+    <div class="header-right">
+      <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      <span class="header-time" id="headerTime"></span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="report-hero">
+      <h1 class="report-title">Patient Health Report</h1>
+      <p class="report-sub">Live data from ESP32 device · Updated every 3 seconds</p>
+    </section>
+
+    <!-- Full vitals table -->
+    <section class="report-section">
+      <h3 class="section-title">Current Vitals</h3>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Value</th>
+              <th>Unit</th>
+              <th>Status</th>
+              <th>Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blood Oxygen (SpO₂)</td>
+              <td class="report-val" id="rSpo2">--</td>
+              <td>%</td>
+              <td><span class="badge" id="rSpo2Badge">--</span></td>
+              <td>≥ 95%</td>
+            </tr>
+            <tr>
+              <td>Body Temperature</td>
+              <td class="report-val" id="rTemp">--</td>
+              <td>°C</td>
+              <td><span class="badge" id="rTempBadge">--</span></td>
+              <td>36.1–37.2°C</td>
+            </tr>
+            <tr>
+              <td>Accelerometer X</td>
+              <td class="report-val" id="rAx">--</td>
+              <td>m/s²</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Accelerometer Y</td>
+              <td class="report-val" id="rAy">--</td>
+              <td>m/s²</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Accelerometer Z</td>
+              <td class="report-val" id="rAz">--</td>
+              <td>m/s²</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Fall Detection</td>
+              <td class="report-val" id="rFall">--</td>
+              <td>—</td>
+              <td><span class="badge" id="rFallBadge">--</span></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Overall Status -->
+    <section class="report-section">
+      <h3 class="section-title">Overall Health Status</h3>
+      <div class="health-status-box" id="rHealthStatus">Loading...</div>
+    </section>
+
+    <!-- ECG Full -->
+    <section class="report-section">
+      <h3 class="section-title">ECG Waveform</h3>
+      <canvas id="ecgCanvasFull" class="ecg-canvas ecg-full"></canvas>
+    </section>
+
+    <!-- Timestamp -->
+    <section class="report-section">
+      <p class="timestamp-info">Last data received: <span id="rTimestamp">--</span></p>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script type="module" src="js/patient.js"></script>
+</body>
+</html>
